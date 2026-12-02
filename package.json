@@ -1,0 +1,51 @@
+{
+  "name": "@glueforms/react",
+  "version": "0.1.0",
+  "description": "Declarative accessible React date fields",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "source",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": ">=18.3.0 <20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechDocsStudio/glueforms-react.git"
+  },
+  "homepage": "https://github.com/TechDocsStudio/glueforms-react#readme",
+  "bugs": {
+    "url": "https://github.com/TechDocsStudio/glueforms-react/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "vite": "8.3.8",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

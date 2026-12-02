@@ -1,55 +1,99 @@
 # @glueforms/react
 
-Version 0.1.0.
+Styles and an accessible `DateField` for React forms. Use a native date picker or an expanded calendar, restrict dates and customize your form with CSS variables. React 18.3 and 19 are supported.
 
-A declarative `DateField` for React 18.3 and 19. React is a peer dependency. No provider, submission hook or service connection is required.
+## Do I need GlueForms?
+
+No. The component and styles work without an account. Receiving submissions requires a form endpoint: use your own backend or a service such as [GlueForms](https://glueforms.com).
+
+The library provides the interface. It does not send requests, store responses or manage booking availability. A normal form action submits the fields through the browser.
+
+## Get a form URL with GlueForms
+
+1. Create a [GlueForms account](https://glueforms.com) and verify your email.
+2. Choose **Connect a form I already have** to set up a form, or select an existing one from **Forms**.
+3. Copy its submission URL into `YOUR_FORM_URL` below. Send a test, then check **Messages**.
+
+See the [connection guide](https://glueforms.com/docs/connect) for notifications and other setup options.
+
+## Quick start
+
+Install version 0.2.0 in your React app:
+
+```sh
+npm install @glueforms/react@0.2.0
+```
+
+Replace `YOUR_FORM_URL` with your receiving endpoint:
 
 ```tsx
 import { DateField } from '@glueforms/react';
-import '@glueforms/react/styles.css';
+import '@glueforms/react/form.css';
 
-export function Booking() {
+export function VisitForm() {
   return (
-    <>
-      <label htmlFor="visit">Visit date</label>
-      <DateField id="visit" name="visit" appearance="calendar" datePolicy="tomorrow" />
-    </>
+    <form className="gf-form" action="YOUR_FORM_URL" method="POST">
+      <h1>Request a visit</h1>
+      <div className="gf-field">
+        <label htmlFor="email">Your email</label>
+        <input id="email" name="replyto" type="email" required />
+      </div>
+      <div className="gf-field">
+        <label htmlFor="date">Preferred date</label>
+        <DateField id="date" name="date" appearance="calendar"
+          datePolicy="tomorrow" required />
+      </div>
+      <div className="gf-field">
+        <label htmlFor="time">Preferred time</label>
+        <input id="time" name="time" type="time" step="60" />
+      </div>
+      <button type="submit">Send request</button>
+    </form>
   );
 }
 ```
 
-Use a separate label with htmlFor/id for the calendar appearance. Do not wrap the expanded calendar in a label. `appearance` defaults to `native`. `datePolicy` defaults to `any`. Standard input attributes and the forwarded ref apply to the native date input. Use a normal `<input type="time" step="60">` for time.
+`appearance` defaults to `native`. `datePolicy` accepts `any`, `today` or `tomorrow`. Dates use the visitor's local day and submit as `YYYY-MM-DD`. Standard input attributes and the forwarded ref apply to the native date input. Keep the calendar's label separate with `htmlFor` and `id`.
 
-Use `defaultValue` for an uncontrolled input or `value` with `onValueChange` for a controlled input. Dates are local `YYYY-MM-DD` strings, never timestamps. Calendar actions propose a new value through `onValueChange(value, reason)`. Reasons are `input`, `selection`, `clear` and `constraint`. A controlled value remains unchanged until its owner updates it.
+## Customize the form
 
-`onChange` receives native input changes. Calendar actions do not fabricate React events. Native typing calls both callbacks if supplied. Changing bounds can propose clearing an excluded controlled value once per consecutive value/bounds combination. If the owner retains it, the input stays invalid. Uncontrolled reset restores the default, then applies current limits.
+Add variables to your site's stylesheet. Use `:root` for all forms or `.gf-form` for one form:
 
-Server rendering and initial hydration produce the native input without guessing the visitor's date. The calendar mounts on the client. StrictMode cleanup releases resources. The component owns its scope, so a document-wide core auto entry cannot also own that document.
-
-Styles are explicit and use the same seven `--gf-calendar-*` theme variables as the core package. The library does not inject fonts, submit forms, check subscriptions or collect analytics.
-
-MIT covers this package's original code. Lucide and inherited Feather notices are included. Readable sources and source maps are included. The GlueForms application is not included or relicensed.
-
-## Install version 0.1.0
-
-After version 0.1.0 is published and verified on npm, install the exact version:
-
-```sh
-npm install @glueforms/react@0.1.0
+```css
+.gf-form {
+  --gf-font-family: Georgia, serif;
+  --gf-font-size: 16px;
+  --gf-text: #172033;
+  --gf-background: #fff;
+  --gf-primary: #1649b8;
+  --gf-primary-text: #fff;
+  --gf-border: #b7c1d3;
+  --gf-radius: 12px;
+  --gf-gap: 24px;
+  --gf-padding: 24px;
+}
 ```
 
-Until publication is verified, use the local archive produced by `npm pack`.
+`form.css` includes calendar styles. Choose `styles.css` instead if you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms.
 
-## Develop locally
+## Control the selected date
 
-Use Node.js 24 and npm for development. This is a build-tool requirement, not a browser or SSR runtime requirement. From this repository's root:
+Use `defaultValue` for an uncontrolled input. Use `value` and `onValueChange` when React state owns the date:
 
-```sh
-npm ci
-npm test
-npm pack
+```tsx
+const [date, setDate] = useState('');
+<DateField aria-label="Visit date" appearance="calendar"
+  value={date} onValueChange={setDate} />
 ```
 
-The test command builds the package first. The build produces `dist/` and readable `source/` files. They are generated locally and included in the npm archive. No installation or build command publishes a package.
+Import `useState` from React and place this code inside your component. The second callback argument is `input`, `selection`, `clear` or `constraint`. `onChange` handles native typing only. Calendar actions use `onValueChange`, and a controlled value waits for its owner to update it.
 
-Canonical sources are in `react/src/` and `shared/`. Shared helpers are included in this repository, so building does not require the GlueForms application or another checkout. The build keeps React external and never bundles it.
+Server rendering produces a native input. Calendar enhancement starts after hydration. The component supports StrictMode cleanup and normal form reset. Do not mix it with the core package's document-wide auto initialization.
+
+## Develop
+
+Use Node.js 24 and npm. Run `npm ci`, `npm test` and `npm pack`. Tests build the package first. Sources are in `react/src/` and `shared/`. React is a peer dependency and is not bundled.
+
+## License
+
+MIT. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt) for Lucide and Feather icon attribution.

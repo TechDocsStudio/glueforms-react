@@ -18,5 +18,6 @@ for (const file of await readdir(resolve(root, 'shared'))) await copyFile(resolv
 await build({configFile:false, root, logLevel:'warn', build:{outDir, emptyOutDir:false, target:'es2022', sourcemap:true, minify:false, lib:{entry:resolve(root,name,'src',name==='react'?'index.jsx':'index.js'),formats:['es'],fileName:()=> 'index.js'},rolldownOptions:{external:['react','react/jsx-runtime']}}});
 await copyFile(resolve(root,name,'src/index.d.ts'),resolve(outDir,'index.d.ts'));
 await copyFile(resolve(root,'shared/styles.css'),resolve(outDir,'styles.css'));
+await copyFile(resolve(root,'shared/form.css'),resolve(outDir,'form.css'));
 if (name === 'core') await build({configFile:false,root,logLevel:'warn',build:{outDir,emptyOutDir:false,target:'es2022',sourcemap:true,minify:true,lib:{entry:resolve(root,'core/src/auto.js'),formats:['iife'],name:'GlueFormsAuto',fileName:()=> 'auto.js'}}});
 console.log(`Built @glueforms/${name}.`);

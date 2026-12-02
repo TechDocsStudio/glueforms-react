@@ -1,6 +1,6 @@
 {
   "name": "@glueforms/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Declarative accessible React date fields",
   "license": "MIT",
   "type": "module",
@@ -18,10 +18,12 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./form.css": "./dist/form.css"
   },
   "sideEffects": [
-    "./dist/styles.css"
+    "./dist/styles.css",
+    "./dist/form.css"
   ],
   "publishConfig": {
     "access": "public"

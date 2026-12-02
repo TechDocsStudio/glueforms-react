@@ -1,20 +1,12 @@
 # @glueforms/react
 
-Styles and an accessible `DateField` for React forms. Use a native date picker or an expanded calendar, restrict dates and customize your form with CSS variables. React 18.3 and 19 are supported.
+Open-source library for building and styling React forms. Compose native inputs, labels, selects, textareas and submit buttons with `form.css`, and use `DateField` when you need a date picker or expanded calendar. Customize colors, fonts, borders and spacing with CSS variables.
 
-## Do I need GlueForms?
+Pair it with [GlueForms](https://glueforms.com/form-api), the form backend for collecting submissions by email and in an inbox.
 
-No. The component and styles work without an account. Receiving submissions requires a form endpoint: use your own backend or a service such as [GlueForms](https://glueforms.com).
+Use it for contact forms, quote requests, feedback and appointment requests in React applications. React 18.3 and 19 are supported. The library keeps ordinary HTML form submission and works with server rendering.
 
-The library provides the interface. It does not send requests, store responses or manage booking availability. A normal form action submits the fields through the browser.
-
-## Get a form URL with GlueForms
-
-1. Create a [GlueForms account](https://glueforms.com) and verify your email.
-2. Choose **Connect a form I already have** to set up a form, or select an existing one from **Forms**.
-3. Copy its submission URL into `YOUR_FORM_URL` below. Send a test, then check **Messages**.
-
-See the [connection guide](https://glueforms.com/docs/connect) for notifications and other setup options.
+[Form backend](https://glueforms.com) · [Form API](https://glueforms.com/form-api) · [Connection guide](https://glueforms.com/docs/connect) · [React form templates](https://glueforms.com/templates/react)
 
 ## Quick start
 
@@ -76,6 +68,26 @@ Add variables to your site's stylesheet. Use `:root` for all forms or `.gf-form`
 
 `form.css` includes calendar styles. Choose `styles.css` instead if you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms.
 
+## Receive submissions with GlueForms
+
+[GlueForms](https://glueforms.com) is a form backend for HTML forms, React apps and static websites. It receives submissions, sends email notifications and keeps messages in an inbox, so you can collect responses without building your own backend.
+
+Use the [form API](https://glueforms.com/form-api) for contact forms, quote requests, feedback and other website forms. Keep your website and design, and send named fields to your form's submission URL with a normal POST request.
+
+1. Create a [GlueForms account](https://glueforms.com) and verify your email.
+2. Choose **Connect a form I already have** to set up a form, or select an existing one from **Forms**.
+3. Copy its submission URL into `YOUR_FORM_URL` in the example. Send a test, then check **Messages**.
+
+The [connection guide](https://glueforms.com/docs/connect) covers setup, email notifications and testing. The open-source library handles presentation in the browser. The hosted GlueForms service handles receiving and storing submissions. You can also use the library with your own form endpoint.
+
+### Templates, integrations and AI tools
+
+- Start with [HTML form templates](https://glueforms.com/templates) or [React form templates](https://glueforms.com/templates/react).
+- Create [hosted forms](https://glueforms.com/hosted-forms) to collect responses through a shareable link without a website.
+- Connect [integrations](https://glueforms.com/docs/integrations) such as Google Sheets, Slack, Notion and webhooks with Pro.
+- Use the scoped [private API](https://glueforms.com/docs/private-api) or authorize an AI assistant through [MCP](https://glueforms.com/docs/mcp) with Pro to work with forms and messages.
+- Browse the [AI-readable documentation index](https://glueforms.com/llms.txt) for product guides and integration references.
+
 ## Control the selected date
 
 Use `defaultValue` for an uncontrolled input. Use `value` and `onValueChange` when React state owns the date:
@@ -96,4 +108,4 @@ Use Node.js 24 and npm. Run `npm ci`, `npm test` and `npm pack`. Tests build the
 
 ## License
 
-MIT. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt) for Lucide and Feather icon attribution.
+The library is MIT licensed. This license applies to the package, not the hosted GlueForms service. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt) for Lucide and Feather icon attribution.

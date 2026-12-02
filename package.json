@@ -1,7 +1,7 @@
 {
   "name": "@glueforms/react",
   "version": "0.2.0",
-  "description": "Declarative accessible React date fields",
+  "description": "Build and style React forms with CSS themes and an accessible DateField. Connect to GlueForms or your own backend.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -49,5 +49,17 @@
     "jsdom": "31.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
-  }
+  },
+  "keywords": [
+    "react",
+    "react-forms",
+    "typescript",
+    "form-styling",
+    "css",
+    "css-variables",
+    "date-picker",
+    "calendar",
+    "accessibility",
+    "glueforms"
+  ]
 }

@@ -10,10 +10,10 @@ Use it for contact forms, quote requests, feedback and appointment requests in R
 
 ## Quick start
 
-Install version 0.2.0 in your React app:
+Install version 0.2.1 in your React app:
 
 ```sh
-npm install @glueforms/react@0.2.0
+npm install @glueforms/react@0.2.1
 ```
 
 Replace `YOUR_FORM_URL` with your receiving endpoint:
@@ -67,6 +67,26 @@ Add variables to your site's stylesheet. Use `:root` for all forms or `.gf-form`
 ```
 
 `form.css` includes calendar styles. Choose `styles.css` instead if you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms.
+
+## Native selects
+
+Wrap a single select in `gf-select-wrap`. The stylesheet draws its chevron without an icon component:
+
+```tsx
+<div className="gf-field">
+  <label htmlFor="topic">Topic</label>
+  <div className="gf-select-wrap">
+    <select id="topic" name="topic" defaultValue="sales">
+      <option value="sales">Sales</option>
+      <option value="support">Support</option>
+    </select>
+  </div>
+</div>
+```
+
+The select keeps its native menu, keyboard behavior and form submission. The icon follows the wrapper's text color and does not intercept clicks. Existing wrappers with an inline SVG keep that icon without adding another. Multi-selects and list selects do not receive the chevron.
+
+If your website uses a Content Security Policy, allow `data:` in `img-src` for the stylesheet's embedded Lucide icon. The CSS adds no network request for the icon.
 
 ## Receive submissions with GlueForms
 

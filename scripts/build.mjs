@@ -21,3 +21,6 @@ await copyFile(resolve(root,'shared/styles.css'),resolve(outDir,'styles.css'));
 await copyFile(resolve(root,'shared/form.css'),resolve(outDir,'form.css'));
 if (name === 'core') await build({configFile:false,root,logLevel:'warn',build:{outDir,emptyOutDir:false,target:'es2022',sourcemap:true,minify:true,lib:{entry:resolve(root,'core/src/auto.js'),formats:['iife'],name:'GlueFormsAuto',fileName:()=> 'auto.js'}}});
 console.log(`Built @glueforms/${name}.`);
+
+await copyFile(resolve(root,'shared/booking.css'),resolve(outDir,'booking.css'));
+await build({configFile:false,root,logLevel:'warn',oxc:{jsx:{runtime:'classic'}},build:{outDir,emptyOutDir:false,target:'es2022',sourcemap:false,minify:true,lib:{entry:resolve(root,'react/src/booking.jsx'),formats:['iife'],name:'GlueFormsBookingReact',fileName:()=> 'booking-react.js'},rolldownOptions:{external:['react'],output:{globals:{react:'React'}}}}});

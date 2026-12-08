@@ -1,6 +1,6 @@
 {
   "name": "@glueforms/react",
-  "version": "0.2.2",
+  "version": "0.4.0",
   "description": "Build and style React forms with CSS themes and an accessible DateField. Connect to GlueForms or your own backend.",
   "license": "MIT",
   "type": "module",
@@ -19,11 +19,13 @@
     },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json",
-    "./form.css": "./dist/form.css"
+    "./form.css": "./dist/form.css",
+    "./booking.css": "./dist/booking.css"
   },
   "sideEffects": [
     "./dist/styles.css",
-    "./dist/form.css"
+    "./dist/form.css",
+    "./dist/booking.css"
   ],
   "publishConfig": {
     "access": "public"
@@ -60,6 +62,8 @@
     "date-picker",
     "calendar",
     "accessibility",
-    "glueforms"
+    "glueforms",
+    "appointment-request",
+    "booking"
   ]
 }

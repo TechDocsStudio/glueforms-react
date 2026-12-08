@@ -10,10 +10,10 @@ Use it for contact forms, quote requests, feedback and appointment requests in R
 
 ## Quick start
 
-Install version 0.2.1 in your React app:
+Install version 0.2.2 in your React app:
 
 ```sh
-npm install @glueforms/react@0.2.1
+npm install @glueforms/react@0.2.2
 ```
 
 Replace `YOUR_FORM_URL` with your receiving endpoint:
@@ -67,6 +67,26 @@ Add variables to your site's stylesheet. Use `:root` for all forms or `.gf-form`
 ```
 
 `form.css` includes calendar styles. Choose `styles.css` instead if you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms.
+
+## Checkbox and radio groups
+
+Use a fieldset and legend for related choices. `form.css` includes their layout, spacing and label weights:
+
+```tsx
+<fieldset className="gf-field gf-choice-group">
+  <legend>Topics</legend>
+  <div className="gf-choice-field">
+    <input id="product" name="topics" type="checkbox" value="product" defaultChecked />
+    <label htmlFor="product">Product updates</label>
+  </div>
+  <div className="gf-choice-field">
+    <input id="support" name="topics" type="checkbox" value="support" />
+    <label htmlFor="support">Support</label>
+  </div>
+</fieldset>
+```
+
+Place the fieldset inside your `.gf-form`. Use `type="radio"` and the same field name for a single choice. Your own CSS can override the group styles. A `gf-react-choices--list` modifier on `gf-react-choices` gives exported choice cards a single-column layout.
 
 ## Native selects
 

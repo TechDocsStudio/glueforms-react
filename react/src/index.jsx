@@ -1,3 +1,5 @@
+export { BookingField } from "./booking.jsx";
+import { mountCaptcha } from "../../shared/captcha.js";
 import { nativeSelectable } from "../../shared/native.js";
 import * as React from "react";
 import { acquire } from "../../shared/ownership.js";
@@ -555,3 +557,49 @@ export const DateField = forwardRef(function DateField(props, forwardedRef) {
     </div>
   );
 });
+
+/** Declarative ALTCHA widget; SSR remains plain markup and loading starts in the effect. */
+export const CaptchaField = forwardRef(
+  function CaptchaField(props, forwardedRef) {
+    const { challenge, language = "en", name = "altcha", ...native } = props;
+    const ref = useRef(null),
+      controller = useRef(null),
+      synced = useRef(null);
+    const latest = useRef({ challenge, language, name });
+    latest.current = { challenge, language, name };
+    useImperativeHandle(forwardedRef, () => ref.current);
+    function syncAttributes() {
+      // React 19 assigns custom-element properties after upgrade. Keep the canonical
+      // attributes in sync too, so both existing and newly loaded widgets see overrides.
+      const widget = ref.current;
+      for (const [key, value] of Object.entries(latest.current)) {
+        if (synced.current && synced.current[key] === value) continue;
+        if (value === undefined) widget.removeAttribute(key);
+        else if (widget.getAttribute(key) !== value)
+          widget.setAttribute(key, value);
+      }
+      synced.current = { ...latest.current };
+    }
+    useEffect(() => {
+      synced.current = null;
+      syncAttributes();
+      controller.current = mountCaptcha(ref.current);
+      return () => {
+        controller.current.dispose();
+        controller.current = null;
+        synced.current = null;
+      };
+    }, []);
+    useEffect(() => {
+      syncAttributes();
+      controller.current?.refresh();
+    }, [challenge, language, name]);
+    return React.createElement("altcha-widget", {
+      ...native,
+      ref,
+      challenge,
+      language,
+      name,
+    });
+  },
+);
